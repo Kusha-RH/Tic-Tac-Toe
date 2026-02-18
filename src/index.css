@@ -1,0 +1,217 @@
+/* ================= GLOBAL ================= */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0f172a; /* deep navy */
+  color: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* ================= LAYOUT ================= */
+.game-container {
+  display: flex;
+  gap: 70px;
+  align-items: center;
+}
+
+/* ================= HISTORY PANEL ================= */
+.history-panel {
+  width: 220px;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.history-panel h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #38bdf8; /* teal accent */
+}
+
+.moves-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.moves-list li {
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #334155;
+  cursor: pointer;
+  transition: 0.25s ease;
+  animation: slideFade 0.4s ease forwards;
+}
+
+.moves-list li:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  transform: translateX(8px);
+}
+
+/* ================= BOARD PANEL ================= */
+.board-panel {
+  background: #1e293b;
+  padding: 35px;
+  border-radius: 22px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* ================= STATUS ================= */
+.status {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  color: #f87171; /* coral accent */
+}
+
+/* ================= GRID ================= */
+.board-row {
+  display: flex;
+}
+
+.square {
+  width: 95px;
+  height: 95px;
+  margin: 8px;
+  border-radius: 18px;
+  border: none;
+  background: #334155;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.square:hover {
+  background: #475569;
+  transform: scale(1.06);
+}
+
+/* ================= X and O ================= */
+.square .x {
+  color: #38bdf8; /* teal */
+  animation: dropIn 0.35s ease forwards;
+}
+
+.square .o {
+  color: #f87171; /* coral */
+  animation: riseIn 0.35s ease forwards;
+}
+
+/* X falls */
+@keyframes dropIn {
+  0% {
+    transform: translateY(-80px) scale(0.5);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(8px) scale(1.1);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* O rises */
+@keyframes riseIn {
+  0% {
+    transform: translateY(80px) scale(0.5);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(-8px) scale(1.1);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================= MOVE ANIMATION ================= */
+@keyframes slideFade {
+  from {
+    transform: translateX(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ===== Layout ===== */
+.game-container {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+/* ===== Left Board Panel ===== */
+.left-panel {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+/* ===== Right Side Panel ===== */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 260px;
+}
+
+/* ===== Status Box ===== */
+.status-box {
+  background: #0f172a;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  color: #38bdf8;
+  font-size: 1.2rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* ===== History Box ===== */
+.history-box {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.history-box h3 {
+  margin-top: 0;
+  color: #f87171;
+}
+
+/* ===== Moves ===== */
+.moves-list {
+  list-style: none;
+  padding: 0;
+}
+
+.moves-list li {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #334155;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.moves-list li:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  transform: translateX(6px);
+}
